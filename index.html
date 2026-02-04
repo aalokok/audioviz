@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII Blobs - Audio Reactive</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/addons/p5.sound.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #f0eee6;
+            overflow: hidden;
+            font-family: 'Consolas', 'Courier New', monospace;
+            cursor: default;
+        }
+        
+        canvas {
+            display: block;
+        }
+        
+        /* Info overlay */
+        #info {
+            position: fixed;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(240, 238, 230, 0.9);
+            padding: 15px 20px;
+            border-radius: 8px;
+            text-align: center;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 12px;
+            color: #333;
+        }
+        
+        #info.show {
+            opacity: 1;
+        }
+        
+        /* Help text */
+        #help {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(240, 238, 230, 0.95);
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 11px;
+            color: #666;
+            max-width: 250px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        
+        #help.show {
+            opacity: 1;
+        }
+        
+        #help h3 {
+            margin: 0 0 8px 0;
+            font-size: 12px;
+            color: #333;
+        }
+        
+        #help ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        #help li {
+            margin: 3px 0;
+        }
+        
+        #help strong {
+            display: inline-block;
+            width: 80px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div id="info"></div>
+    
+    <div id="help">
+        <h3>Keyboard Controls</h3>
+        <ul>
+            <li><strong>SPACE</strong> Next pattern</li>
+            <li><strong>1-8</strong> Select pattern</li>
+            <li><strong>O</strong> Open audio file</li>
+            <li><strong>P</strong> Play/Pause</li>
+            <li><strong>S</strong> Stop/Restart</li>
+            <li><strong>←/→</strong> Seek -/+ 2s</li>
+            <li><strong>D</strong> Toggle debug</li>
+            <li><strong>C</strong> Change color</li>
+            <li><strong>+/-</strong> Sensitivity</li>
+            <li><strong>R</strong> Reset settings</li>
+            <li><strong>F</strong> Fullscreen</li>
+        </ul>
+    </div>
+    
+    <script src="sketch.js"></script>
+    
+    <script>
+        // Show help on hover over top-right corner
+        document.addEventListener('mousemove', (e) => {
+            const help = document.getElementById('help');
+            if (e.clientX > window.innerWidth - 300 && e.clientY < 200) {
+                help.classList.add('show');
+            } else {
+                help.classList.remove('show');
+            }
+        });
+        
+        // Show info messages
+        function showInfo(message) {
+            const info = document.getElementById('info');
+            info.textContent = message;
+            info.classList.add('show');
+            setTimeout(() => {
+                info.classList.remove('show');
+            }, 2000);
+        }
+        
+        // Expose to p5 sketch
+        window.showInfo = showInfo;
+    </script>
+</body>
+</html>
